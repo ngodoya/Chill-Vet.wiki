@@ -133,8 +133,21 @@ La aplicación utiliza el siguiente modelo de clases para representar los distin
 - Actualizar
 
 #### Relaciones
+## Herencia 
+* **Persona** <|-- **Dueno**
+* **Persona** <|-- **Veterinario**
+## Agregación
+* **SistemaVeterinaria** o-- **GestorCitas**
+* **SistemaVeterinaria** o-- **Calendario**
+## Dependencia: 
+* **SistemaVeterinaria** ..> **GestorDatos**
+* **GestorCitas ..> Cita**
+* **Calendario ..> Cita**
+## Asociación 
+* **Cita -- Mascota**
+* **Cita -- Veterinario**
 
-- Actualizar
+
 #### Diagrama UML
 
 ```mermaid
