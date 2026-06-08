@@ -131,7 +131,7 @@ La aplicación utiliza el siguiente modelo de clases para representar los distin
 #### Entidades principales
 
 - **SistemaVeterinaria**
-  - 
+  - ACTUALIZAR
 - **Mascota**
   - id, nombre, especie, raza, edad, peso, dueno_id, historial_id
 - **Dueño**
@@ -141,11 +141,11 @@ La aplicación utiliza el siguiente modelo de clases para representar los distin
 - **Cita**
   - id, fecha, hora, mascota_id, veterinario_id, motivo, estado
 - **GestorCitas**
-  - 
+  - ACTUALIZAR
 - **GestorDatos**
-  - 
+  - ACTUALIZAR
 - **Calendario**
-  - 
+  - ACTUALIZAR
 #### Relaciones
 ## Herencia 
 * **Persona** <|-- **Dueno**
