@@ -82,27 +82,45 @@ Al abrir la app, tendrás acceso a la pantalla principal donde puedes gestionar 
 El sistema sigue el paradigma de **Programación Orientada a Objetos** (POO) y está organizado modularmente:
 ```text
 pet_manager/
-├── core/             # Orquestación y lógica central del sistema
-│   └── sistema.py
-├── models/           # Definición de entidades del dominio
-│   ├── mascota.py
-│   ├── dueno.py
-│   ├── veterinario.py
-│   ├── cita.py
-│   └── historial.py
-├── services/         # Gestores CRUD y lógica de negocio
-│   ├── gestor_mascotas.py
-│   ├── gestor_duenos.py
-│   ├── gestor_veterinarios.py
-│   ├── gestor_citas.py
-│   └── gestor_reportes.py
-├── persistence/      # Serialización y capa de datos
-│   └── json_manager.py
-├── utils/            # Funciones auxiliares y validaciones
-│   └── validaciones.py
-├── main.py           # Punto de entrada de la aplicación
-├── requirements.txt  # Dependencias del proyecto
-└── README.md
+│
+├── core/
+│   ├── __init__.py
+│   └── sistema.py                 # SistemaVeterinaria: orquestador central
+│
+├── models/
+│   ├── __init__.py
+│   ├── persona.py                 # Clase abstracta Persona
+│   ├── dueno.py                   # Clase Dueño (hereda de Persona)
+│   ├── veterinario.py             # Clase Veterinario (hereda de Persona)
+│   ├── mascota.py                 # Clase Mascota
+│   └── cita.py                    # Clase Cita
+│
+├── services/
+│   ├── __init__.py
+│   ├── gestor_citas.py            # GestorCitas: gestión de citas (CRUD básico)
+│   └── calendario.py              # Calendario: visualización y gestión de disponibilidad
+│
+├── persistence/
+│   ├── __init__.py
+│   └── gestor_datos.py            # GestorDatos: lectura/escritura con pandas y CSV
+│
+├── utils/
+│   ├── __init__.py
+│   └── validaciones.py            # Funciones de validación (emails, teléfonos, fechas, etc)
+│
+├── gui/
+│   ├── __init__.py
+│   ├── ventana_principal.py       # Ventana principal de la aplicación
+│   ├── ventana_citas.py           # Interfaz para gestionar citas
+│   └── ventana_mascotas_duenos.py # Interfaz para mascotas y dueños
+│
+├── data/
+│   ├── citas.csv                  # Archivo CSV con las citas (persistencia)
+│   └── mascotas.csv               # Archivo CSV con las mascotas (persistencia)
+│
+├── main.py                        # Punto de entrada de la aplicación
+├── requirements.txt               # Dependencias del proyecto
+└── README.md                      # Documentación principal
 ```
 ---
 
@@ -112,28 +130,11 @@ La aplicación utiliza el siguiente modelo de clases para representar los distin
 
 #### Entidades principales
 
-- **Mascota**
-  - id, nombre, especie, raza, edad, peso, dueno_id, historial_id
-- **Dueño**
-  - id, nombre, teléfono, correo electrónico, lista de mascotas
-- **Veterinario**
-  - id, nombre, especialidad, código
-- **Cita**
-  - id, fecha, hora, mascota_id, veterinario_id, motivo, estado
-- **HistorialMedico**
-  - id, lista de entradas médicas (vacunas, tratamientos, consultas)
+- Actualizar
 
 #### Relaciones
 
-- **Dueño (1) --- (*) Mascotas**  
-  Cada dueño puede tener varias mascotas, pero una mascota siempre tiene un dueño.
-- **Mascota (1) --- (1) Historial Médico**  
-  Cada mascota tiene un historial médico propio.
-- **Cita (1) --- (1) Mascota**  
-  Cada cita es para una única mascota.
-- **Cita (1) --- (1) Veterinario**  
-  Cada cita es atendida por un único veterinario.
-
+- Actualizar
 #### Diagrama UML
 
 ```mermaid
