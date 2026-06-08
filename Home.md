@@ -143,11 +143,8 @@ classDiagram
 
     namespace core {
         class SistemaVeterinaria {
-            -gestor_mascotas: GestorMascotas
-            -gestor_duenos: GestorDuenos
-            -gestor_veterinarios: GestorVeterinarios
             -gestor_citas: GestorCitas
-            -json_manager: JSONManager
+            -calendario: Calendario
             +iniciar_sistema()
             +cerrar_sistema()
         }
@@ -162,7 +159,6 @@ classDiagram
         class Dueno {
             +telefono: string
             +email: string
-            +mascotas_ids: list
         }
         class Veterinario {
             +especialidad: string
@@ -171,61 +167,54 @@ classDiagram
             +id: string
             +nombre: string
             +especie: string
+            +raza: string
             +dueno_id: string
-            +historial_id: string
         }
         class Cita {
             +id: string
-            +fecha_hora: datetime
+            +fecha: date
+            +hora: time
             +mascota_id: string
             +veterinario_id: string
-        }
-        class HistorialMedico {
-            +id: string
-            +entradas: list
+            +motivo: string
+            +estado: string
         }
     }
 
     namespace services {
-        class Gestor {
-            <<Abstract>>
-            #elementos: dict
-            +obtener_por_id(id)
-            +obtener_todos()
+        class GestorCitas {
+            -citas: dict
+            +agendar_cita(cita)
+            +cancelar_cita(id)
+            +obtener_citas(fecha)
+            +obtener_todas()
         }
-        class GestorMascotas
-        class GestorDuenos
-        class GestorVeterinarios
-        class GestorCitas
+        class Calendario {
+            -citas_por_fecha: dict
+            +mostrar_mes(mes, año)
+            +marcar_disponibilidad(fecha, hora)
+            +obtener_citas_dia(fecha)
+        }
     }
 
     namespace persistence {
-        class JSONManager {
-            +guardar_datos(archivo, datos)
-            +cargar_datos(archivo)
+        class GestorDatos {
+            +cargar_citas_csv(archivo)
+            +guardar_citas_csv(archivo, citas)
         }
     }
 
     models.Persona <|-- models.Dueno
     models.Persona <|-- models.Veterinario
-    services.Gestor <|-- services.GestorMascotas
-    services.Gestor <|-- services.GestorDuenos
-    services.Gestor <|-- services.GestorVeterinarios
-    services.Gestor <|-- services.GestorCitas
 
-    core.SistemaVeterinaria o-- services.GestorMascotas
-    core.SistemaVeterinaria o-- services.GestorDuenos
-    core.SistemaVeterinaria o-- services.GestorVeterinarios
     core.SistemaVeterinaria o-- services.GestorCitas
+    core.SistemaVeterinaria o-- services.Calendario
+    core.SistemaVeterinaria ..> persistence.GestorDatos : usa
     
-    core.SistemaVeterinaria ..> persistence.JSONManager : usa
-    services.GestorDuenos ..> models.Dueno : gestiona
-    services.GestorMascotas ..> models.Mascota : gestiona
     services.GestorCitas ..> models.Cita : gestiona
-    models.Dueno "1" -- "*" models.Mascota : tiene (por ID)
+    services.Calendario ..> models.Cita : visualiza
     models.Cita "1" -- "1" models.Mascota : para
     models.Cita "1" -- "1" models.Veterinario : con
-    models.Mascota "1" -- "1" models.HistorialMedico : tiene
 ```
 
 
