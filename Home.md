@@ -329,3 +329,4 @@ La primera validación que se hace en este apartado es crear un método que veri
 
 ### Cita
 La primera validación que hace cita es comprobar si realmente existe la mascota (hace otra verificación); en dado caso que sí exista el id de la mascota, le deja al módulo de gestor de citas el agendado de la misma. Para cancelar y listar las citas no se hace ninguna validación previa en el core, se le deja el trabajo directamente a gestor de citas; este apartado solo sirve para dejarle el trabajo a gestor de citas pero tener una conexión entre las cosas.
+
