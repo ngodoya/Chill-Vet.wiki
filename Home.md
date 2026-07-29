@@ -313,3 +313,19 @@ MascotasDuenosView ..> GestorDuenos
 CitasView ..> GestorCitas
 ```
 ---
+# Diseño del proyecto:
+En este apartado se mirara un poco como funciona cada apartado y el flujo de trabajo en cada uno.
+
+## Core
+
+El core se encarga de coordinar el proyecto y aquí se explicará cómo lo hace:
+Antes de separar por secciones, hay que aclarar que el constructor (__init__) es general para toda la clase: cuando se crea el sistema, se entregan dos listas vacías (duenos y mascotas) y se instancia el gestor_citas, esto con fin de poder utilizarlos más adelante en cualquiera de las tres secciones.
+
+### Dueños
+Se crea un método que verifica en una lista si existe el id del dueño en la lista de "duenos"; si no existe, lo agrega a la lista y después retorna un "True", esto con fin de indicarle a quien llamó al método que la creación del dueño fue exitosa (si ya existía, retorna "False" y no lo agrega). Seguido a esto se hace un método para buscar el dueño, esto funciona recorriendo toda la lista buscando el id (usando un next() con una expresión generadora, que hace lo mismo que un for pero en una sola línea); si lo encuentra devuelve el resultado, si no lo encuentra, devuelve un none. Por último, devuelve una copia de la lista, con fin de que si por alguna razón la tratan de modificar, no modificará nada de la estructura del programa.
+
+### Mascota
+La primera validación que se hace en este apartado es crear un método que verifique si existe el id de la mascota en la lista, pero además de esto a partir de esa validación se revisa si existe el id del dueño en la lista de "dueno", esto con fin de poder relacionar la mascota con el dueño y además de que exista un dueño mínimo para una mascota; esta relación mascota-dueño es lo que se buscaba en esta parte del core. También existen los métodos para buscar una mascota por id y listar todas las mascotas, igual que en la sección de Dueños. Por último, se filtra la lista completa de mascotas y se devuelven solo las que pertenecen a un dueño específico, en el dado caso de que el dueño tenga dos mascotas se le adjuntarán esas dos mascotas.
+
+### Cita
+La primera validación que hace cita es comprobar si realmente existe la mascota (hace otra verificación); en dado caso que sí exista el id de la mascota, le deja al módulo de gestor de citas el agendado de la misma. Para cancelar y listar las citas no se hace ninguna validación previa en el core, se le deja el trabajo directamente a gestor de citas; este apartado solo sirve para dejarle el trabajo a gestor de citas pero tener una conexión entre las cosas.
